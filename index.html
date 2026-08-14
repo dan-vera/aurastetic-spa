@@ -129,7 +129,25 @@
     content:"";position:absolute;inset:0;
     background:linear-gradient(90deg, rgba(23,19,15,0.55), rgba(23,19,15,0) 40%);
   }
-  @media(max-width:899px){.hero-photo-wrap::after{background:linear-gradient(0deg, rgba(23,19,15,0.7), rgba(23,19,15,0) 55%);}}
+  /* En movil la foto pasa al fondo del hero y el texto va encima */
+  @media(max-width:899px){
+    .hero-photo-wrap{
+      position:absolute;inset:0;min-height:0;z-index:0;
+    }
+    .hero-photo-wrap img{object-position:65% 32%;}
+    .hero-photo-wrap::after{
+      background:linear-gradient(180deg,
+        rgba(23,19,15,.80) 0%,
+        rgba(23,19,15,.52) 40%,
+        rgba(23,19,15,.48) 64%,
+        rgba(23,19,15,.78) 100%);
+    }
+    .hero-text{
+      position:relative;z-index:1;
+      min-height:82vh;justify-content:center;
+      padding:64px 24px 72px;
+    }
+  }
 
   /* ABOUT */
   .about{padding:84px 0;background:var(--cream);}
